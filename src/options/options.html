@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureMe Options</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="options-container">
+        <h1>SecureMe – Options</h1>
+        <form id="settings-form">
+            <div class="setting">
+                <label for="link-safety-check">Enable Link Safety Checks:</label>
+                <input type="checkbox" id="link-safety-check" />
+            </div>
+            <div class="setting">
+                <label for="password-generator">Enable Password Generator:</label>
+                <input type="checkbox" id="password-generator" />
+            </div>
+            <div class="setting">
+                <label for="ad-blocker">Enable Ad Blocker:</label>
+                <input type="checkbox" id="ad-blocker" />
+            </div>
+            <div class="setting">
+                <label for="download-protector">Enable Download Protector:</label>
+                <input type="checkbox" id="download-protector" />
+            </div>
+            <div class="setting">
+                <label for="link-cleaner">Enable Link Cleaner:</label>
+                <input type="checkbox" id="link-cleaner" />
+            </div>
+            <div class="setting">
+                <label for="site-badge">Show Site Security Badge:</label>
+                <input type="checkbox" id="site-badge" />
+            </div>
+            <button type="submit">Save Settings</button>
+        </form>
+    </div>
+    <script src="options.js"></script>
+</body>
+</html>

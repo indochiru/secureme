@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "SecureMe – Smart Security & Privacy Assistant",
+  "version": "1.0.0",
+  "description": "A browser extension that enhances your online security and privacy with smart features.",
+  "permissions": [
+    "storage",
+    "downloads",
+    "activeTab",
+    "scripting",
+    "declarativeNetRequest",
+    "webNavigation",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-scripts/password-strength.js"]
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-scripts/ad-blocker.js"]
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-scripts/link-safety.js"]
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-scripts/download-protector.js"]
+    }
+  ],
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["content-scripts/downloader.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
