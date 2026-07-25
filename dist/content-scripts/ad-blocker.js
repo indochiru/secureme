@@ -1,2 +1,0 @@
-(()=>{const e=['[id*="ad"]','[class*="ad"]','[id*="banner"]','[class*="banner"]','[id*="sponsor"]','[class*="sponsor"]','iframe[src*="ad"]'].join(", "),a=()=>{document.querySelectorAll(e).forEach(e=>{e.style.display="none"})},o=new MutationObserver(a),n=()=>{a(),o.observe(document.body,{childList:!0,subtree:!0})};chrome.storage.local.get("adblockEnabled",e=>{!1!==e.adblockEnabled&&n()}),chrome.storage.onChanged.addListener(e=>{e.adblockEnabled&&(e.adblockEnabled.newValue?n():o.disconnect())})})();
-//# sourceMappingURL=ad-blocker.js.map
